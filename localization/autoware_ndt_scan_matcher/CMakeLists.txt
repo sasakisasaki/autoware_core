@@ -47,6 +47,7 @@ ament_auto_add_library(${PROJECT_NAME} SHARED NO_TARGET_LINK_LIBRARIES
   src/map_update_module.cpp
   src/ndt_backend_loader.cpp
   src/ndt_omp/estimate_covariance.cpp
+  src/ndt_scan_matcher.cpp
   src/ndt_scan_matcher_node.cpp
   src/ndt_scan_matcher_helper.cpp
   src/particle.cpp
@@ -177,6 +178,13 @@ if(BUILD_TESTING)
     test/test_map_update_module.cpp
   )
   target_link_libraries(test_map_update_module ${PROJECT_NAME} ${PCL_LIBRARIES})
+
+  # Unit tests for the scan matching core, driven by map cells built in the test (no ROS service).
+  # It loads the backend "ndt_omp" with pluginlib, as the node does.
+  ament_auto_add_gtest(test_ndt_scan_matcher
+    test/test_ndt_scan_matcher.cpp
+  )
+  target_link_libraries(test_ndt_scan_matcher ${PROJECT_NAME} ${PCL_LIBRARIES})
 
   # The OMP backend against ndt_omp, and its copies.
   ament_auto_add_gtest(test_omp_ndt_backend
